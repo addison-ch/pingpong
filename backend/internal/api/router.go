@@ -14,6 +14,7 @@ func NewRouter(s store.Store, notifier notification.Notifier) http.Handler {
 	mux.HandleFunc("POST /api/register", handlers.Register(s))
 	mux.HandleFunc("POST /ping/{token}", handlers.Ping(s, notifier))
 	mux.HandleFunc("GET /ping/{token}", handlers.Ping(s, notifier))
+	mux.HandleFunc("GET /health", handlers.Health(s))
 
 	return mux
 }

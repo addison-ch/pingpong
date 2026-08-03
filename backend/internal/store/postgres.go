@@ -29,3 +29,8 @@ func (s *PostgresStore) CreateUser(expoPushToken string) (models.User, error) {
 func (s *PostgresStore) GetUserByToken(token string) (models.User, error) {
 	return models.User{}, ErrNotFound
 }
+
+// TODO: SELECT COUNT(*) FROM users
+func (s *PostgresStore) UserCount() (int, error) {
+	return 0, nil
+}

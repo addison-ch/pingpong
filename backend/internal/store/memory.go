@@ -46,3 +46,9 @@ func (s *MemoryStore) GetUserByToken(token string) (models.User, error) {
 	}
 	return u, nil
 }
+
+func (s *MemoryStore) UserCount() (int, error) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	return len(s.users), nil
+}
