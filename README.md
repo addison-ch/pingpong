@@ -5,6 +5,7 @@ Each user gets a unique URL. A request to that URL triggers a mobile push notifi
 ## Structure
 
 - `backend/` — Go HTTP API. Registers devices, issues unique ping URLs, and sends push notifications via Expo's push API.
+- `backend/migrations/` — SQL schema, applied automatically by the Postgres container on first boot.
 - `mobile/` — Expo / React Native app. Registers the device for push notifications and displays the user's unique URL.
 
 ## Flow
@@ -15,9 +16,24 @@ Each user gets a unique URL. A request to that URL triggers a mobile push notifi
 
 ## Running locally
 
+With Docker (API + Postgres):
+
 ```
-cd backend && make run       # starts the API on :8080
-cd mobile && npm install && npm start   # starts the Expo dev server
+docker compose up --build    # API on :8080, Postgres on :5432
+```
+
+Without Docker — the backend falls back to an in-memory store when `DATABASE_URL` is unset:
+
+```
+cd backend && make run
+```
+
+Either way, start the mobile app separately:
+
+```
+cd mobile && npm install && npm start
 ```
 
 Set `EXPO_PUBLIC_API_BASE_URL` in `mobile/.env` (see `.env.example`) to point the app at the backend, and `EXPO_ACCESS_TOKEN` in the backend environment for authenticated Expo push requests.
+
+Note: push notifications require a physical device, so point `EXPO_PUBLIC_API_BASE_URL` at your machine's LAN IP rather than `localhost`.

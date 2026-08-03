@@ -13,7 +13,16 @@ import (
 func main() {
 	cfg := config.Load()
 
-	s := store.NewMemoryStore()
+	// Falls back to the in-memory store when DATABASE_URL is unset.
+	var s store.Store = store.NewMemoryStore()
+	if cfg.DatabaseURL != "" {
+		pg, err := store.NewPostgresStore(cfg.DatabaseURL)
+		if err != nil {
+			log.Fatal(err)
+		}
+		s = pg
+	}
+
 	notifier := notification.NewExpoClient(cfg.ExpoAccessToken)
 	router := api.NewRouter(s, notifier)
 
