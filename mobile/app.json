@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "PingPong",
+    "slug": "pingpong",
+    "scheme": "pingpong",
+    "version": "1.0.0",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#ffffff"
+        }
+      ]
+    ],
+    "ios": {
+      "bundleIdentifier": "com.addisonchen.pingpong"
+    },
+    "android": {
+      "package": "com.addisonchen.pingpong"
+    }
+  }
+}

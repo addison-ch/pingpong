@@ -1,0 +1,19 @@
+# Go
+backend/bin/
+backend/*.exe
+
+# Node / Expo
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/*.log
+
+# Env
+.env
+.env.local
+**/.env
+!**/.env.example
+
+# OS
+.DS_Store
