@@ -16,8 +16,8 @@ type registerResponse struct {
 	Identifier string `json:"identifier"`
 }
 
-// Register creates a user for the given device push token and returns
-// their unique ping URL.
+// Register creates an account for the given push token and returns its
+// unique ping identifier.
 func Register(s store.Store) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		log.Printf("register: request received")
@@ -28,14 +28,14 @@ func Register(s store.Store) http.HandlerFunc {
 			return
 		}
 
-		user, err := s.CreateUser(req.ExpoPushToken)
+		account, err := s.CreateAccount(req.ExpoPushToken)
 		if err != nil {
-			log.Printf("register: create user failed: %v", err)
-			http.Error(w, "could not create user", http.StatusInternalServerError)
+			log.Printf("register: create account failed: %v", err)
+			http.Error(w, "could not create account", http.StatusInternalServerError)
 			return
 		}
 
-		log.Printf("register: created user id=%s identifier=%s", user.ID, user.Token)
-		json.NewEncoder(w).Encode(registerResponse{Identifier: user.Token})
+		log.Printf("register: created account id=%s identifier=%s", account.ID, account.Token)
+		json.NewEncoder(w).Encode(registerResponse{Identifier: account.Token})
 	}
 }

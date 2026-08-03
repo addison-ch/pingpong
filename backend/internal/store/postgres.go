@@ -20,17 +20,27 @@ func NewPostgresStore(databaseURL string) (*PostgresStore, error) {
 	return &PostgresStore{db: db}, nil
 }
 
-// TODO: INSERT INTO users (id, token, expo_push_token) ... RETURNING ...
-func (s *PostgresStore) CreateUser(expoPushToken string) (models.User, error) {
-	return models.User{}, nil
+// TODO: INSERT INTO accounts + devices in one transaction.
+func (s *PostgresStore) CreateAccount(expoPushToken string) (models.Account, error) {
+	return models.Account{}, nil
 }
 
-// TODO: SELECT ... FROM users WHERE token = $1
-func (s *PostgresStore) GetUserByToken(token string) (models.User, error) {
-	return models.User{}, ErrNotFound
+// TODO: SELECT ... FROM accounts WHERE token = $1
+func (s *PostgresStore) GetAccountByToken(token string) (models.Account, error) {
+	return models.Account{}, ErrNotFound
 }
 
-// TODO: SELECT COUNT(*) FROM users
-func (s *PostgresStore) UserCount() (int, error) {
+// TODO: INSERT INTO devices (id, account_id, expo_push_token) ...
+func (s *PostgresStore) AddDevice(accountID, expoPushToken string) (models.Device, error) {
+	return models.Device{}, nil
+}
+
+// TODO: SELECT ... FROM devices WHERE account_id = $1
+func (s *PostgresStore) ListDevices(accountID string) ([]models.Device, error) {
+	return nil, nil
+}
+
+// TODO: SELECT COUNT(*) FROM accounts
+func (s *PostgresStore) AccountCount() (int, error) {
 	return 0, nil
 }
